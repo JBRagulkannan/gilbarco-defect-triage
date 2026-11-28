@@ -28,13 +28,26 @@ const loginLogSchema = new mongoose.Schema(
 const LoginLog =
   mongoose.models.LoginLog || mongoose.model("LoginLog", loginLogSchema);
 
+// app.use(
+//   cors({
+//     origin: ["http://localhost:3000", "http://127.0.0.1:3000"],
+//     methods: ["GET", "POST", "PUT", "DELETE"],
+//     allowedHeaders: ["Content-Type"],
+//   })
+// );
 app.use(
   cors({
-    origin: ["http://localhost:3000", "http://127.0.0.1:3000"],
-    methods: ["GET", "POST", "PUT", "DELETE"],
-    allowedHeaders: ["Content-Type"],
+    origin: [
+      "http://localhost:3000",
+      "http://127.0.0.1:3000",
+      "https://gilbarco-defect-triage.vercel.app",
+    ],
+    methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization"],
+    credentials: true,
   })
 );
+
 app.use(express.json());
 
 const otpStore = new Map();
