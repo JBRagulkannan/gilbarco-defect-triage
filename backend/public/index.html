@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gilbarco Portal</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="card">
+    <div id="authSection">
+      <span class="badge">GILBARCO PORTAL</span>
+      <h2 id="pageTitle">New User Register</h2>
+      <p id="pageSubtitle" class="subtitle">Enter your name and @gilbarco.com email to receive 4-digit OTP</p>
+
+      <div class="tabs">
+        <button id="tabRegister" type="button" class="tab-btn active">Register</button>
+        <button id="tabSignIn" type="button" class="tab-btn">Sign In</button>
+      </div>
+
+      <!-- REGISTER FLOW -->
+      <div id="registerBox">
+        <div class="field">
+          <label for="regName">User Name</label>
+          <input id="regName" type="text" placeholder="Enter user name" required />
+        </div>
+
+        <div class="field">
+          <label for="regEmail">Gilbarco Email ID</label>
+          <input id="regEmail" type="email" placeholder="yourname@gilbarco.com" required />
+        </div>
+
+        <button id="sendOtpBtn" type="button" class="primary-btn">Send OTP</button>
+
+        <!-- Shows ONLY after Send OTP is clicked -->
+        <div id="otpSection" class="otp-section hidden">
+          <label>Enter 4-Digit OTP</label>
+          <div class="otp-boxes">
+            <input type="text" maxlength="1" inputmode="numeric" class="otp-box" data-index="0" />
+            <input type="text" maxlength="1" inputmode="numeric" class="otp-box" data-index="1" />
+            <input type="text" maxlength="1" inputmode="numeric" class="otp-box" data-index="2" />
+            <input type="text" maxlength="1" inputmode="numeric" class="otp-box" data-index="3" />
+          </div>
+          <button id="verifyOtpBtn" type="button" class="verify-btn">Verify OTP & Register</button>
+        </div>
+      </div>
+
+      <!-- SIGN IN FLOW -->
+      <form id="signInForm" class="hidden">
+        <div class="field">
+          <label for="loginEmail">Gilbarco Email ID</label>
+          <input id="loginEmail" type="email" placeholder="yourname@gilbarco.com" required />
+        </div>
+
+        <div class="field">
+          <label for="loginPassword">Common Password</label>
+          <input id="loginPassword" type="password" placeholder="Enter common password" required />
+        </div>
+
+        <button type="submit" class="primary-btn">Sign In to Dashboard</button>
+      </form>
+
+      <div id="msgBox" class="msg"></div>
+    </div>
+
+    <!-- DASHBOARD -->
+    <div id="dashboardSection" class="dashboard-box hidden">
+      <span class="badge">DASHBOARD</span>
+      <div id="helloText" class="hello-title">Hello User</div>
+      <p id="loggedEmail" class="user-email"></p>
+      <button id="logoutBtn" type="button" class="logout-btn">Sign Out</button>
+    </div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

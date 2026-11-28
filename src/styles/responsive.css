@@ -1,0 +1,111 @@
+/* =========================================================
+   COMMON RESPONSIVE RULES (Mobile, Tablet, Laptop, Desktop)
+   Import once in src/index.js for all pages & future tabs
+   ========================================================= */
+
+:root {
+  --space-page-x: clamp(12px, 3vw, 28px);
+  --space-page-y: clamp(14px, 3vh, 28px);
+  --radius-card: clamp(14px, 2vw, 22px);
+  --font-title: clamp(20px, 3.6vw, 28px);
+  --font-subtitle: clamp(13px, 2vw, 15px);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+  -webkit-text-size-adjust: 100%;
+}
+
+img,
+svg,
+video,
+canvas {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Future pages / tabs can use these reusable layout helpers */
+.app-page-shell {
+  width: 100%;
+  min-height: 100dvh;
+  padding: var(--space-page-y) var(--space-page-x);
+}
+
+.app-container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.app-card {
+  width: 100%;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: var(--radius-card);
+  padding: clamp(16px, 3vw, 28px);
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.05);
+}
+
+.app-grid-auto {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: clamp(12px, 2vw, 20px);
+}
+
+.app-table-scroll {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Automatic scaling for common form controls, buttons, and modals */
+@media (max-width: 900px) {
+  .app-page-shell {
+    padding: 16px 14px;
+  }
+}
+
+@media (max-width: 600px) {
+  .app-page-shell {
+    padding: 12px 10px;
+  }
+
+  input:not([type="checkbox"]):not([type="radio"]),
+  select,
+  textarea {
+    font-size: 16px; /* Prevents auto-zoom on mobile browsers */
+    max-width: 100%;
+  }
+
+  button {
+    min-height: 40px;
+  }
+
+  .admin-modal-overlay {
+    padding: 10px;
+  }
+
+  .admin-modal-card {
+    width: 100%;
+    max-width: 100%;
+    max-height: 92dvh;
+    padding: 14px;
+    border-radius: 14px;
+  }
+
+  .nav-right {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
